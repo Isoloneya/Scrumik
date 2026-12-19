@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Scrumik",
+    "slug": "scrumik",
+    "version": "0.1.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Сканування QR-коду для входу в кімнату Scrumik",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

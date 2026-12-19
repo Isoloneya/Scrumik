@@ -1,0 +1,25 @@
+{
+  "name": "scrumik",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm ci",
+    "web": "npm run dev -w @scrumik/web",
+    "build": "npm run build -w @scrumik/web",
+    "test": "tsx --test tests/*.test.ts",
+    "mobile": "npm run start -w @scrumik/mobile",
+    "check": "tsc --noEmit -p apps/web && tsc --noEmit -p apps/mobile",
+    "e2e": "node tests/room.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "latest",
+    "@types/node": "^24",
+    "playwright": "^1.66.1",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5.9.3"
+  }
+}

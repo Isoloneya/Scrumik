@@ -1,0 +1,24 @@
+{
+  "name": "@scrumik/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build --webpack"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@scrumik/shared": "*",
+    "@supabase/supabase-js": "2.120.1",
+    "@tailwindcss/postcss": "^4",
+    "next": "^16",
+    "postcss": "^8",
+    "qrcode.react": "^4.2.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwindcss": "^4"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
