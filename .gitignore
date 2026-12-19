@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.expo/
+apps/mobile/dist/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
