@@ -48,11 +48,13 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
-  await host.screenshot({ path: "docs/voting.png", fullPage: true });
+  if (!process.env.TEST_URL)
+    await host.screenshot({ path: "docs/voting.png", fullPage: true });
   await click(host, "Відкрити карти");
   await guest.getByText(/Середнє 6.5/).waitFor();
   await host.getByText(/Середнє 6.5/).waitFor();
-  await host.screenshot({ path: "docs/revealed.png", fullPage: true });
+  if (!process.env.TEST_URL)
+    await host.screenshot({ path: "docs/revealed.png", fullPage: true });
   await click(host, "Новий раунд");
   await guest.locator("button.card").first().waitFor();
   assert.equal(await guest.locator(".back").count(), 0);
@@ -75,7 +77,8 @@ try {
   await click(guest, "Завантажити CSV");
   const csv = await readFile(await (await file).path(), "utf8");
   assert.ok(csv.includes('"Фільтри в каталозі","","8"'));
-  await guest.screenshot({ path: "docs/history.png", fullPage: true });
+  if (!process.env.TEST_URL)
+    await guest.screenshot({ path: "docs/history.png", fullPage: true });
   await host.reload();
   await host.getByText("Підсумкова оцінка · 8").waitFor();
   assert.equal(await host.locator("[name=title]").inputValue(), "");
@@ -135,7 +138,12 @@ try {
   await click(guest, "Видалити кімнату");
   await guest.waitForURL("**/rooms");
   await host.getByText("Кімната недоступна або її видалено.").waitFor();
-  console.log("PASS", code);
+  await host.goto(url + "/room/" + code);
+  await click(host, "Керування кімнатою +");
+  host.once("dialog", (dialog) => dialog.accept());
+  await click(host, "Видалити кімнату");
+  await host.waitForURL("**/rooms");
+  console.log("PASS", url);
 } finally {
   await browser.close();
 }

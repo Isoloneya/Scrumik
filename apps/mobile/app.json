@@ -1,9 +1,21 @@
 {
   "expo": {
-    "name": "Scrumik",
+    "name": "Scrumik — Planning Poker",
     "slug": "scrumik",
+    "android": {
+      "package": "com.isoloneya.scrumik",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.isoloneya.scrumik"
+    },
     "version": "0.1.0",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "orientation": "portrait",
     "plugins": [
       [
@@ -14,6 +26,12 @@
           "microphonePermission": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3ace2a1a-5c80-46a7-9de8-625bfbef3bc2"
+      }
+    },
+    "owner": "loneyashadow"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "scrumik",
+  "api": { "enabled": true, "port": 56321, "schemas": ["public"] },
+  "db": { "port": 56322, "shadow_port": 56320, "major_version": 17, "seed": { "enabled": false } },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3000",
+    "additional_redirect_urls": ["http://localhost:3000"],
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": true,
+    "email": { "enabled": true, "enable_confirmations": false }
+  },
+  "realtime": { "enabled": true },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

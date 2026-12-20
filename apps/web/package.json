@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "build": "next build --webpack"
+    "build": "next build --webpack",
+    "start": "next start"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
@@ -18,7 +19,9 @@
     "tailwindcss": "^4"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
   }
 }

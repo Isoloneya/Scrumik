@@ -7,3 +7,10 @@ apps/mobile/dist/
 *.tsbuildinfo
 next-env.d.ts
 *.log
+.vercel/
+.eas/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+credentials.json
