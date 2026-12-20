@@ -7,6 +7,11 @@
   ],
   "scripts": {
     "setup": "npm ci",
+    "db:start": "supabase start -x studio,mailpit,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta",
+    "db:stop": "supabase stop",
+    "db:push": "supabase db push",
+    "test:supabase": "node tests/supabase.mjs",
+    "test:hosted": "node --env-file=apps/web/.env.local tests/supabase.mjs --hosted",
     "web": "npm run dev -w @scrumik/web",
     "build": "npm run build -w @scrumik/web",
     "test": "tsx --test tests/*.test.ts",
@@ -19,6 +24,7 @@
     "@types/node": "^24",
     "playwright": "^1.66.1",
     "prettier": "^3",
+    "supabase": "3.7.0",
     "tsx": "^4",
     "typescript": "^5.9.3"
   }

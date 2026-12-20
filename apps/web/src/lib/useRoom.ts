@@ -60,7 +60,9 @@ function useRoomData<T extends { id: string }>(code: string, method: string) {
     const db = client;
     if (!id || !db) return;
     const channel = db
-      .channel("room:" + id)
+      .channel("room:" + id, {
+        config: { postgres_changes_options: { wait: true } },
+      })
       .on(
         "postgres_changes",
         {

@@ -1,4 +1,6 @@
-# Scrumik
+# Scrumik — Planning Poker
+
+[Відкрити вебзастосунок](https://scrumik.vercel.app) · [Збірки Expo](https://expo.dev/accounts/loneyashadow/projects/scrumik/builds)
 
 Командний planning poker українською. Ведучий створює кімнату у вебклієнті. Учасники можуть голосувати в браузері або через Expo.
 
@@ -19,11 +21,14 @@ npm run web
 
 ## Supabase
 
-Для нового проєкту з увімкненим Data API застосуйте міграцію з кореня через Supabase CLI після входу.
+Для нового проєкту з увімкненим Data API застосуйте міграції з кореня. CLI встановлюється через npm run setup. Перевірте цільовий проєкт та список змін перед відправленням.
 
 ```sh
-supabase link --project-ref <project-ref>
-supabase db push
+npx supabase login
+npx supabase link --project-ref <project-ref>
+npx supabase migration list --remote
+npx supabase db push --remote --dry-run
+npm run db:push -- --remote
 ```
 
 Увімкніть Anonymous Sign-Ins. Скопіюйте .env.example в apps/web/.env.local і заповніть NEXT_PUBLIC_SUPABASE_URL та NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Використовуйте тільки публічний ключ. Перезапустіть вебсервер.
@@ -65,6 +70,20 @@ supabase db push
 
 У панелі «Керування кімнатою» ведучий може передати права учаснику з активною вебсесією. Після підтвердження кімната переходить у список нового ведучого, а попередній може повернутися за кодом як учасник. Перед закриттям вкладки слід вибрати наступника вручну. Панель також дозволяє видалити окремий раунд разом з оцінкою та голосами або всю кімнату. Видалення останнього раунду повертає до попереднього, якщо він є.
 
-## Далі за ScrumikAC.md
+## Розгортання за AC-14
 
-Потрібна перевірка розгорнутого Supabase, входу через email, Realtime і сканування камерою на пристрої. Розгортання на Vercel і збірки EAS ще попереду.
+### Supabase
+
+Хмарний проєкт Scrumik використовує регіон eu-central-1. Версії файлів у supabase/migrations відповідають журналу міграцій сервера. У публікацію supabase_realtime входить лише таблиця rooms. Підписка чекає готовності потоку PostgreSQL. Привілейовані функції розміщено у scrumik_private. Цю схему не додавайте до Data API.
+
+Для локального Supabase запустіть Docker Desktop, потім `npm run db:start`, `npm run test:supabase` і після перевірки `npm run db:stop`. Локальні порти API та PostgreSQL — 56321 і 56322. Лише локально підтвердження пошти вимкнено для тестів.
+
+Команда `npm run test:hosted` використовує apps/web/.env.local. Вона створює дві гостьові сесії, перевіряє сповіщення Realtime і доступ до голосів до та після відкриття, потім видаляє тестову кімнату. Гостьові облікові записи залишаються в Auth.
+
+### Vercel
+
+Проєкт scrumik має кореневу директорію apps/web, пресет Next.js і Node.js 24. Залиште доступ до packages/shared за межами кореня. Задайте дві змінні NEXT_PUBLIC_* із .env.example для Production до збірки. У Supabase Auth задайте Site URL `https://scrumik.vercel.app` і залиште ввімкненим підтвердження email. Для ручної публікації з кореня репозиторію виконайте `npx vercel link --project scrumik` та `npx vercel deploy --prod`.
+
+### EAS Build
+
+Публічні EXPO_PUBLIC_* з apps/mobile/.env.example мають вказувати на ту саму базу для середовищ preview та production. З apps/mobile виконайте `npx eas-cli build --platform all --profile preview`. Профіль створює APK для Android і збірку для симулятора iOS. Для встановлення на фізичний iPhone потрібні окрема підписана збірка та облікові дані Apple. Профіль production не публікує застосунок у магазинах автоматично.

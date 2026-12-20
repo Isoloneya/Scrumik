@@ -1,6 +1,9 @@
 import "./styles.css";
 import { local } from "../lib/api";
-export const metadata = { title: "Scrumik • Planning poker" };
+export const metadata = {
+  title: "Scrumik — Planning Poker",
+  description: "Командне оцінювання задач з прихованими голосами.",
+};
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uk">

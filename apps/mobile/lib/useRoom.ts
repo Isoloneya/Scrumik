@@ -38,7 +38,9 @@ export function useRoom(code: string) {
     const client = db;
     if (!id || !client) return;
     const channel = client
-      .channel("room:" + id)
+      .channel("room:" + id, {
+        config: { postgres_changes_options: { wait: true } },
+      })
       .on(
         "postgres_changes",
         {
